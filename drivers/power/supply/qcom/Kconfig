@@ -88,3 +88,14 @@ config QTI_QBG
           module will be called qti-qbg-main.
 endif
 
+# Motorola adaptive charging lives outside the QCOM_POWER_SUPPLY menu: the
+# charging back end is the MMI charger core, not the QTI SMB5/QBG stack.
+config QPNP_ADAPTIVE_CHARGE
+	tristate "Motorola QPNP adaptive charging"
+	depends on POWER_SUPPLY
+	depends on MMI_CHARGER
+	help
+	  Motorola adaptive charging honours the charge limits exported through
+	  the upper_limit/lower_limit sysfs module parameters and votes the MMI
+	  charger core to suspend or stop charging. To compile this driver as a
+	  module, choose M here: the module will be called qpnp_adaptive_charge.

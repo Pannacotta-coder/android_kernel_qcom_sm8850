@@ -40,3 +40,4 @@ obj-$(CONFIG_CORESIGHT_TRACE_NOC) += coresight-trace-noc.o
 
 obj-$(CONFIG_CORESIGHT_UETM) += coresight-uetm.o
 
+obj-$(CONFIG_CORESIGHT_HWEVENT) += coresight-hwevent.o

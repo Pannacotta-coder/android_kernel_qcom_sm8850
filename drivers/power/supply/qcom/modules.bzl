@@ -152,3 +152,17 @@ def register_modules(registry):
             # do not sort
         ],
     )
+
+    registry.register(
+        name = "drivers/power/supply/qcom/qpnp_adaptive_charge",
+        out = "qpnp_adaptive_charge.ko",
+        config = "CONFIG_QPNP_ADAPTIVE_CHARGE",
+        srcs = [
+            # do not sort
+            "drivers/power/supply/qcom/qpnp_adaptive_charge.c",
+        ],
+        deps = [
+            # do not sort
+            "drivers/power/supply/mmi/mmi_charger",
+        ],
+    )

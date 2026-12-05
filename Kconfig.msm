@@ -84,6 +84,8 @@ source "$(KCONFIG_EXT_PREFIX)drivers/mmi_annotate/Kconfig"
 source "$(KCONFIG_EXT_PREFIX)drivers/mmi_info/Kconfig"
 source "$(KCONFIG_EXT_PREFIX)drivers/mmi_relay/Kconfig"
 
+source "$(KCONFIG_EXT_PREFIX)drivers/moto_con_dfpar/Kconfig"
+
 source "$(KCONFIG_EXT_PREFIX)drivers/moto_f_usbnet/Kconfig"
 source "$(KCONFIG_EXT_PREFIX)drivers/moto_mmap_fault/Kconfig"
 source "$(KCONFIG_EXT_PREFIX)drivers/moto_reboot_reason/Kconfig"

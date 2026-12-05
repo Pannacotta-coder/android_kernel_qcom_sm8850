@@ -70,6 +70,16 @@ def register_modules(registry):
     )
 
     registry.register(
+        name = "drivers/thermal/qcom/gpu_dump_skip_cdev",
+        out = "gpu_dump_skip_cdev.ko",
+        config = "CONFIG_QTI_GPU_DUMP_SKIP_COOLING_DEVICE",
+        srcs = [
+            # do not sort
+            "drivers/thermal/qcom/gpu_dump_skip_cdev.c",
+        ],
+    )
+
+    registry.register(
         name = "drivers/thermal/qcom/max31760_fan",
         out = "max31760_fan.ko",
         config = "CONFIG_MAX31760_FAN_CONTROLLER",

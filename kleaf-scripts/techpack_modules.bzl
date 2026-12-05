@@ -121,6 +121,7 @@ def define_techpack_modules(target, msm_target, variant):
             "//{}/qcom/opensource/dsp-kernel:{}_frpc-adsprpc".format(SOC_MODULES_REPO_PATH, target),
             "//{}/qcom/opensource/dsp-kernel:{}_cdsp-loader".format(SOC_MODULES_REPO_PATH, target),
             "//{}/qcom/opensource/eva-kernel:{}_eva_modules".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/nxp/opensource/driver:{}_nxp-nci".format(SOC_MODULES_REPO_PATH, target),
         ]
 
     # 1. Define how files are packaged (permissions + flattening)

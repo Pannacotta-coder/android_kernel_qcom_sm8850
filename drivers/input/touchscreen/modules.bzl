@@ -1,3 +1,6 @@
+load(":drivers/input/touchscreen/goodix_berlin_mmi/modules.bzl", register_goodix_berlin_mmi = "register_modules")
+load(":drivers/input/touchscreen/touchscreen_mmi/modules.bzl", register_touchscreen_mmi = "register_modules")
+
 def register_modules(registry):
     registry.register(
         name = "drivers/input/touchscreen/cap1296",
@@ -9,3 +12,6 @@ def register_modules(registry):
             "drivers/input/touchscreen/cap1296.h",
         ],
     )
+
+    register_touchscreen_mmi(registry)
+    register_goodix_berlin_mmi(registry)

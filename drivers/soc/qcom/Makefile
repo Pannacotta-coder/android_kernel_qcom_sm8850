@@ -35,6 +35,7 @@ obj-$(CONFIG_QCOM_CPUSS_TELEMETRY) += cpuss_telemetry.o
 obj-$(CONFIG_QCOM_CPU_PHYS_LOG_MAP) += cpu_phys_log_map.o
 
 obj-$(CONFIG_QCOM_CRM_V2) += crm-v2.o
+obj-$(CONFIG_QCOM_CRM) += crm.o
 
 obj-$(CONFIG_QCOM_DCC_V2) += dcc_v2.o
 

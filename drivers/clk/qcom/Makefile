@@ -190,6 +190,17 @@ obj-$(CONFIG_SM_VIDEOCC_CANOE) += videocc-canoe.o
 obj-$(CONFIG_SM_VIDEOCC_CHORA) += videocc-chora.o
 
 obj-$(CONFIG_SM_VIDEOCC_SUN) += videocc-sun.o
+obj-$(CONFIG_SM_GCC_PINEAPPLE) += gcc-pineapple.o
+obj-$(CONFIG_SM_CAMCC_PINEAPPLE) += camcc-pineapple.o
+obj-$(CONFIG_SM_DISPCC_PINEAPPLE) += dispcc-pineapple.o
+obj-$(CONFIG_SM_GPUCC_PINEAPPLE) += gpucc-pineapple.o
+obj-$(CONFIG_SM_TCSRCC_PINEAPPLE) += tcsrcc-pineapple.o
+obj-$(CONFIG_SM_VIDEOCC_PINEAPPLE) += videocc-pineapple.o
+obj-$(CONFIG_SM_DEBUGCC_PINEAPPLE) += debugcc-pineapple.o
+obj-$(CONFIG_SM_GCC_CLIFFS) += gcc-cliffs.o
+obj-$(CONFIG_SM_CAMCC_CLIFFS) += camcc-cliffs.o
+obj-$(CONFIG_SM_GPUCC_CLIFFS) += gpucc-cliffs.o
+obj-$(CONFIG_SM_DEBUGCC_CLIFFS) += debugcc-cliffs.o
 
 obj-$(CONFIG_SPMI_PMIC_CLKDIV) += clk-spmi-pmic-div.o
 

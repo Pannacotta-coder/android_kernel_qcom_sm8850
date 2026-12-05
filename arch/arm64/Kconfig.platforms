@@ -62,6 +62,17 @@ config ARCH_PINEAPPLE
 	  chipset. If you do not wish to build a kernel that runs on this
 	  chipset or if you are unsure, say 'N' here.
 
+config ARCH_CLIFFS
+	bool "Enable support for Qualcomm Technologies, Inc. Cliffs"
+	depends on ARCH_QCOM
+	select ARCH_PINEAPPLE
+	help
+	  This enables support for Qualcomm Technologies, Inc. Cliffs
+	  (SM8635) chipset. Cliffs reuses several pineapple controllers
+	  (dispcc, videocc, tcsrcc, UFS PHY), so ARCH_PINEAPPLE is selected.
+	  If you do not wish to build a kernel that runs on this chipset
+	  or if you are unsure, say 'N' here.
+
 config ARCH_VIENNA
 	bool "Enable Support for Qualcomm Technologies, Inc. VIENNA"
 	depends on ARCH_QCOM

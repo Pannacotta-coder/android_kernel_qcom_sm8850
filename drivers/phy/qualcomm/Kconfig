@@ -65,6 +65,14 @@ config PHY_QCOM_UFS_V4_SUN
 	  This is required to enable UFS on Sun chipset.
 	  To compile this driver as a module, choose M here.
 
+config PHY_QCOM_UFS_V4_PINEAPPLE
+	tristate "Qualcomm Technologies, Inc. UFS Pineapple/Cliffs Phy Driver"
+	depends on PHY_QCOM_UFS
+	help
+	  Support for UFS phy present on QCOM Pineapple and Cliffs chipsets.
+	  This is required to enable UFS on Pineapple/Cliffs chipsets.
+	  To compile this driver as a module, choose M here.
+
 config PHY_QCOM_UFS_V4_CANOE
 	tristate "Qualcomm Technologies, Inc. UFS Canoe Phy Driver"
 	depends on PHY_QCOM_UFS

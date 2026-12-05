@@ -246,6 +246,33 @@ def register_modules(registry):
     )
 
     registry.register(
+        name = "drivers/soc/qcom/crm",
+        out = "crm.ko",
+        config = "CONFIG_QCOM_CRM",
+        srcs = [
+            # do not sort
+            "drivers/soc/qcom/crm.c",
+            "drivers/soc/qcom/trace-crm.h",
+        ],
+        deps = [
+            # do not sort
+            "kernel/trace/qcom_ipc_logging",
+            "drivers/soc/qcom/minidump",
+            "drivers/soc/qcom/smem",
+            "drivers/soc/qcom/debug_symbol",
+            "drivers/dma-buf/heaps/qcom_dma_heaps",
+            "drivers/iommu/msm_dma_iommu_mapping",
+            "drivers/soc/qcom/mem_buf/mem_buf_dev",
+            "drivers/soc/qcom/secure_buffer",
+            "drivers/firmware/qcom/qcom-scm",
+            "drivers/virt/gunyah/gh_rm_drv",
+            "drivers/virt/gunyah/gh_msgq",
+            "drivers/virt/gunyah/gh_dbl",
+            "arch/arm64/gunyah/gh_arm_drv",
+        ],
+    )
+
+    registry.register(
         name = "drivers/soc/qcom/dcc_v2",
         out = "dcc_v2.ko",
         config = "CONFIG_QCOM_DCC_V2",

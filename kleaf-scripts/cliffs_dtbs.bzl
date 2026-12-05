@@ -19,6 +19,7 @@ _cliffs_dtbos = [
     "cliffs-ctwo-dvt1-overlay.dtbo",
     "cliffs-ctwo-dvt1b-overlay.dtbo",
     "cliffs-ctwo-evb3-overlay.dtbo",
+    "cliffs-gpu.dtbo",
 ]
 
 def is_cliffs_target(target):

@@ -68,9 +68,17 @@ source "$(KCONFIG_EXT_PREFIX)drivers/eom/Kconfig"
 
 source "$(KCONFIG_EXT_PREFIX)drivers/eom/pcie/Kconfig"
 
+source "$(KCONFIG_EXT_PREFIX)drivers/ese/Kconfig"
+
 source "$(KCONFIG_EXT_PREFIX)drivers/misc/Kconfig"
 
 source "$(KCONFIG_EXT_PREFIX)drivers/mmc/host/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/mmi_annotate/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/mmi_relay/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/moto_reboot_reason/Kconfig"
 
 source "$(KCONFIG_EXT_PREFIX)drivers/net/Kconfig"
 
@@ -85,6 +93,8 @@ source "$(KCONFIG_EXT_PREFIX)drivers/phy/Kconfig"
 source "$(KCONFIG_EXT_PREFIX)drivers/phy/qualcomm/Kconfig"
 
 source "$(KCONFIG_EXT_PREFIX)drivers/pinctrl/qcom/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/power/mmi_lpd_mitigate/Kconfig"
 
 source "$(KCONFIG_EXT_PREFIX)drivers/power/reset/Kconfig"
 

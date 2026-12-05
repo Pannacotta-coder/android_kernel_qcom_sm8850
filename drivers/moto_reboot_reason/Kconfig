@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MOTO_REBOOT_REASON
+	tristate "Motorola reboot reason driver"
+	depends on NVMEM
+	help
+	  Records the reboot/panic reason in an nvmem cell so the bootloader
+	  and userspace can tell a normal reboot from a kernel panic or a
+	  reboot into the bootloader. Used on Motorola CTWO.

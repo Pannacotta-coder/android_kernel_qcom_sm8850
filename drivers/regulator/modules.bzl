@@ -221,3 +221,14 @@ def register_modules(registry):
             # do not sort
         ],
     )
+
+    registry.register(
+        name = "drivers/regulator/wl2868c/wl2868c",
+        out = "wl2868c.ko",
+        config = "CONFIG_REGULATOR_WL2868C",
+        srcs = [
+            # do not sort
+            "drivers/regulator/wl2868c/wl2868c-regulator.c",
+            "drivers/regulator/wl2868c/wl2868c-regulator.h",
+        ],
+    )

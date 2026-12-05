@@ -2,6 +2,8 @@
 
 ccflags-y += -I$(src)
 
+obj-y += wl2868c/
+
 obj-$(CONFIG_REGULATOR_DEBUG_CONTROL) += debug-regulator.o
 
 obj-$(CONFIG_REGULATOR_PROXY_CONSUMER) += proxy-consumer.o

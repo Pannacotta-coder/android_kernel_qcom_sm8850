@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MMI_LPD_MITIGATE
+	tristate "Motorola LPD mitigate driver"
+	depends on POWER_SUPPLY && MMI_RELAY
+	help
+	  Mitigates the Low Power Display (LPD) link of the CTWO USB-C
+	  connector. Configures the charger mitigation mode depending on the
+	  combined LPD/TUD status and reports status changes to userspace
+	  through power supply uevents. Requires the Moto qti_glink_charger
+	  (OEM charger properties) driver at runtime.

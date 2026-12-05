@@ -68,3 +68,23 @@ def register_modules(registry):
             "drivers/misc/slg4dc.c",
         ],
     )
+
+    registry.register(
+        name = "drivers/misc/utag/utags",
+        out = "utags.ko",
+        config = "CONFIG_MMI_UTAGS",
+        srcs = [
+            # do not sort
+            "drivers/misc/utag/utags.c",
+        ],
+    )
+
+    registry.register(
+        name = "drivers/misc/mmi_sys_temp/mmi_sys_temp",
+        out = "mmi_sys_temp.ko",
+        config = "CONFIG_MMI_SYS_TEMP",
+        srcs = [
+            # do not sort
+            "drivers/misc/mmi_sys_temp/mmi_sys_temp.c",
+        ],
+    )

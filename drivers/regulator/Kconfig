@@ -141,4 +141,13 @@ config REGULATOR_RENESAS_SLG5BRIGHT
           high performance camera modules and multi-rail systems. It's
           I2C controlled and register to configure different LDO voltages.
 
+config REGULATOR_WL2868C
+	tristate "WL2868C/FAN53870/ET5907 Multi-Output Regulators"
+	depends on I2C
+	select REGMAP_I2C
+	help
+	  Motorola camera multi-output LDO regulator. The same driver
+	  supports the WL2868C, the FAN53870 and the ET5907 chips, which
+	  differ only in the chip id and the voltage tables.
+
 endif

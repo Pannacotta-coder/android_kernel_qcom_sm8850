@@ -102,4 +102,21 @@ config SLG4DC_SIGNAL_IC
 	  power device using I2C.
 
 	  Say Y if you want to enable SLG4DC driver.
+
+config MMI_UTAGS
+	tristate "Motorola utags partition support"
+	depends on BLOCK
+	help
+	  Motorola utags configuration partition. Reads and writes the
+	  "utags" cells stored on the main and backup partitions and exposes
+	  them through /proc/config and /proc/hw. Several Motorola drivers
+	  (WLAN, touch, sensors) read their per-unit configuration from here.
+
+config MMI_SYS_TEMP
+	tristate "Motorola MMI system temperature driver"
+	depends on THERMAL && POWER_SUPPLY
+	help
+	  Motorola system temperature aggregator. Provides a thermal zone
+	  per configured sensor and a misc device that userspace uses to
+	  inject temperatures and to trigger uevents.
 endmenu

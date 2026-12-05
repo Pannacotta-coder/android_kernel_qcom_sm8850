@@ -11,13 +11,22 @@ cliffs_consolidate_config = {
     "CONFIG_TORTURE_TEST": "n",
     "CONFIG_LOCK_TORTURE_TEST": "n",
     "CONFIG_MHI_BUS_DEBUG": "y",
+    "CONFIG_MMI_ANNOTATE": "m",
+    "CONFIG_MMI_LPD_MITIGATE": "m",
+    "CONFIG_MMI_RELAY": "m",
+    "CONFIG_MMI_SYS_TEMP": "m",
+    "CONFIG_MMI_UTAGS": "m",
+    "CONFIG_MOTO_REBOOT_REASON": "m",
     "CONFIG_MSM_GPI_DMA_DEBUG": "y",
     "CONFIG_PAGE_OWNER": "y",
     "CONFIG_QTI_PMIC_GLINK_CLIENT_DEBUG": "y",
     "CONFIG_RCU_TORTURE_TEST": "n",
     "CONFIG_REGMAP_QTI_DEBUGFS_ALLOW_WRITE": "y",
+    "CONFIG_REGULATOR_WL2868C": "m",
     "CONFIG_RUNTIME_TESTING_MENU": "y",
     "CONFIG_SCHED_WALT": "m",
+    "CONFIG_ST54SPI_GPIO": "m",
+    "CONFIG_USB_REDRIVER_PS5169": "m",
     # WALT debug needs TRACE_PREEMPT_TOGGLE/TRACE_IRQFLAGS, which only a
     # kernel built with the WALT Kconfig can provide; the consolidated GKI
     # base is built from common/ alone, so keep the module off here.

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MMI_ANNOTATE
+	tristate "Motorola MMI annotate driver"
+	depends on PROC_FS
+	help
+	  Motorola annotation buffer. Persists a log of the last boot in a
+	  reserved memory region and exposes it through
+	  /proc/driver/mmi_annotate. On CTWO the region is also registered
+	  with the Qualcomm minidump when CONFIG_QCOM_MINIDUMP is enabled.

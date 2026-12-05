@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+menu "Motorola embedded secure element"
+
+config ST54SPI_GPIO
+	tristate "ST54SPI GPIO driver"
+	depends on GPIOLIB
+	help
+	  Character device that exposes the nRESET GPIO of the ST54SPI
+	  embedded secure element to userspace. Used on Motorola CTWO.
+
+endmenu

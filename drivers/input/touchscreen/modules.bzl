@@ -10,9 +10,6 @@ def register_modules(registry):
             # do not sort
             "drivers/input/touchscreen/cap1296.c",
             "drivers/input/touchscreen/cap1296.h",
-            "drivers/input/touchscreen/goodix_berlin_mmi/goodix_ts_config.h",
-            "drivers/input/touchscreen/goodix_berlin_mmi/goodix_ts_core.h",
-            "drivers/input/touchscreen/goodix_berlin_mmi/goodix_ts_mmi.h",
         ],
     )
 

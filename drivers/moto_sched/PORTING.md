@@ -104,7 +104,10 @@ stock: `CONFIG_MOTO_FUTEX_INHERIT` no está activo y el Kconfig de 6.1 lo marca
   registró los hooks (`walt_moto_uclamp_ready()`), así que MDPF debe habilitarse
   después de que cargue `sched-walt`.
 - El target debe definir `CONFIG_SCHED_WALT_NR_CPUS` (8 en cliffs); sin él no
-  compila el header de WALT.
+  compila el header de WALT. También requiere
+  `CONFIG_GKI_DYNAMIC_TASK_STRUCT_SIZE=y` (de ahí sale
+  `android_task_vendor_data()`) y `CONFIG_ANDROID_VENDOR_OEM_DATA=y` (para
+  `android_oem_data1[]`); ambos están en la config de cliffs.
 
 ## 2. `moto_swap5` — análisis (no portado)
 

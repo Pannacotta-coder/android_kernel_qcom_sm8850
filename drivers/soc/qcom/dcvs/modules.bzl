@@ -264,3 +264,31 @@ def register_modules(registry):
             "drivers/soc/qcom/dcvs/qcom_scmi_client",
         ],
     )
+
+    registry.register(
+        name = "drivers/soc/qcom/dcvs/c1dcvs_scmi_v2",
+        out = "c1dcvs_scmi_v2.ko",
+        config = "CONFIG_QTI_C1DCVS_SCMI_V2",
+        srcs = [
+            # do not sort
+            "drivers/soc/qcom/dcvs/c1dcvs_scmi_v2.c",
+        ],
+        deps = [
+            # do not sort
+            "drivers/soc/qcom/dcvs/qcom_scmi_client",
+        ],
+    )
+
+    registry.register(
+        name = "drivers/soc/qcom/dcvs/dynpf_scmi",
+        out = "dynpf_scmi.ko",
+        config = "CONFIG_QTI_DYNPF_SCMI",
+        srcs = [
+            # do not sort
+            "drivers/soc/qcom/dcvs/dynpf_scmi.c",
+        ],
+        deps = [
+            # do not sort
+            "drivers/soc/qcom/dcvs/qcom_scmi_client",
+        ],
+    )

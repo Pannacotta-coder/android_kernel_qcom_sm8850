@@ -11,6 +11,9 @@ config TOUCHSCREEN_CAP1296
           tive touch sensor inputs with programmable sensitivity
           for use in touch sensor applications.
 
+
+source "$(KCONFIG_EXT_PREFIX)drivers/input/touchscreen/goodix_berlin_mmi/Kconfig"
+
 config INPUT_TOUCHSCREEN_MMI
 	tristate "Motorola touchscreen integration"
 	help
@@ -41,3 +44,87 @@ config DRM_PANEL_EVENT_NOTIFICATIONS
 	  modules to consume display panel events through the
 	  panel_event_notifier API. The provider on 6.12 is
 	  CONFIG_QCOM_PANEL_EVENT_NOTIFIER.
+
+config GTP_FOD
+	bool "Goodix fingerprint-on-display support"
+	depends on INPUT_TOUCHSCREEN_MMI != n
+	help
+	  Enable Goodix fingerprint-on-display handling in the external
+	  touchscreen driver.
+
+config GTP_DDA_STYLUS
+	bool "Goodix DDA stylus raw report interface"
+	depends on INPUT_TOUCHSCREEN_MMI != n
+	help
+	  Expose /dev/goodix_penraw with the PENRAW_GET_VALUES ioctl used by
+	  the DDA stylus HAL.
+
+config MOTO_DDA_PASSIVESTYLUS
+	bool "Goodix passive stylus support"
+	depends on GTP_DDA_STYLUS
+	help
+	  Report passive stylus events through the pen input device.
+
+config GTP_GHOST_LOG_CAPTURE
+	bool "Goodix touch log capture device"
+	depends on INPUT_TOUCHSCREEN_MMI != n
+	help
+	  Expose /dev/tp_tools so the touch daemon can drain the driver log
+	  FIFO.
+
+config GTP_LAST_TIME
+	bool "Goodix last event timestamp"
+	depends on INPUT_TOUCHSCREEN_MMI != n
+	help
+	  Expose the timestamp sysfs attribute with the time of the last
+	  touch event.
+
+config GTP_LIMIT_USE_SUPPLIER
+	bool "Goodix prefer the panel supplier name"
+	depends on INPUT_TOUCHSCREEN_MMI != n
+	help
+	  Use the panel supplier string reported by the display instead of
+	  the driver's own default.
+
+config GTP_ENABLE_PM_QOS
+	bool "Goodix PM QoS vote"
+	depends on INPUT_TOUCHSCREEN_MMI != n
+	help
+	  Vote for a CPU latency through PM QoS while the touch device is
+	  active.
+
+config GOODIX_ESD_ENABLE
+	bool "Goodix ESD protection"
+	depends on INPUT_TOUCHSCREEN_MMI != n
+	help
+	  Enable the Goodix electrostatic discharge recovery worker.
+
+config INPUT_GOODIX_MMI_ENABLE_PALM
+	bool "Goodix palm sensor"
+	depends on INPUT_TOUCHSCREEN_MMI != n
+	help
+	  Register the Goodix palm-gesture sensor class device.
+
+config ENABLE_GTP_PALM_CANCEL
+	bool "Goodix palm cancellation"
+	depends on INPUT_TOUCHSCREEN_MMI != n
+	help
+	  Enable palm cancellation in the Goodix driver.
+
+config GTP_ENABLE_TOUCH_PALM_BY_ID
+	bool "Goodix palm cancellation by slot id"
+	depends on INPUT_TOUCHSCREEN_MMI != n
+	help
+	  Enable palm cancellation based on the touch slot id.
+
+config INPUT_GTP_PASSIVE_PEN_NOTIFIER
+	bool "Goodix passive pen notifier"
+	depends on INPUT_TOUCHSCREEN_MMI != n
+	help
+	  Register a notifier for passive pen detection events.
+
+config TARGET_BUILD_FACROTY
+	bool "Goodix factory CSV logging"
+	depends on INPUT_TOUCHSCREEN_MMI != n
+	help
+	  Save raw touch data to CSV files for factory testing.

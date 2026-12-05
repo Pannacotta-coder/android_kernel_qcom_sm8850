@@ -1,4 +1,5 @@
 load("@bazel_skylib//rules:common_settings.bzl", "bool_flag")
+load(":kleaf-scripts/cliffs_dtbs.bzl", "CLIFFS_DTSTREE", "get_cliffs_custom_dtbo_img_list", "get_cliffs_dtb_list", "get_cliffs_dtbo_list", "is_cliffs_target")
 load("//vendor/qcom/sm8850-devicetrees:qcom/platform_map.bzl", _get_custom_dtbo_img_list = "get_custom_dtbo_img_list", _get_dtb_list = "get_dtb_list", _get_dtbo_list = "get_dtbo_list")
 
 def define_top_level_rules():
@@ -28,15 +29,23 @@ def get_build_config_fragments(target):
     return []
 
 def get_dtb_list(target):
+    if is_cliffs_target(target):
+        return get_cliffs_dtb_list(target)
     return _get_dtb_list(target)
 
 def get_dtbo_list(target):
+    if is_cliffs_target(target):
+        return get_cliffs_dtbo_list(target)
     return _get_dtbo_list(target)
 
 def get_custom_dtbo_img_list(target):
+    if is_cliffs_target(target):
+        return get_cliffs_custom_dtbo_img_list(target)
     return _get_custom_dtbo_img_list(target)
 
 def get_dtstree(target):
+    if is_cliffs_target(target):
+        return CLIFFS_DTSTREE
     return "//vendor/qcom/sm8850-devicetrees:msm_dt"
 
 def get_vendor_ramdisk_binaries(target, flavor = None):

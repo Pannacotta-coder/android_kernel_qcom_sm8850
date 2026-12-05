@@ -3,6 +3,7 @@
 ccflags-y += -I$(src)
 
 # Subdirectories
+obj-y += awinic/sarsensor/
 obj-y += isl97900_led/
 obj-y += lkdtm/
 obj-y += mmi_sys_temp/

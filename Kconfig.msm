@@ -73,6 +73,8 @@ source "$(KCONFIG_EXT_PREFIX)drivers/eom/pcie/Kconfig"
 source "$(KCONFIG_EXT_PREFIX)drivers/ese/Kconfig"
 
 source "$(KCONFIG_EXT_PREFIX)drivers/misc/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/misc/awinic/sarsensor/Kconfig"
 source "$(KCONFIG_EXT_PREFIX)drivers/misc/sx937x_multi/Kconfig"
 
 source "$(KCONFIG_EXT_PREFIX)drivers/mmc/host/Kconfig"

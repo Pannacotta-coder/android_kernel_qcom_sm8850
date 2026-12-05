@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config AWINIC_SAR
+	tristate "Awinic capacitive SAR sensor (AW9610x/AW9620x/AW963xx)"
+	depends on I2C && INPUT && SENSORS_CLASS
+	help
+	  Awinic capacitive SAR/proximity sensor family used on Motorola
+	  devices. Supports AW9610x, AW9620x and AW963xx chips, firmware
+	  update, pinctrl power states, USB power-supply notifiers and
+	  per-channel proximity reporting through the input and sensors
+	  class frameworks.

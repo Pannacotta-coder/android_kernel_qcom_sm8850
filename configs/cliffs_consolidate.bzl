@@ -43,7 +43,7 @@ cliffs_consolidate_config = {
     "CONFIG_SCHED_WALT": "m",
     "CONFIG_ST21NFC": "m",
     "CONFIG_ST54SPI_GPIO": "m",
-    "CONFIG_STMVL53L3": "m",
+    "CONFIG_STMVL53L3": "n",
     "CONFIG_TOUCHSCREEN_DEVICE_VIRTUAL_PATH": "y",
     "CONFIG_TOUCHSCREEN_GOODIX_BRL": "m",
     "CONFIG_TOUCHSCREEN_GOODIX_BRL_SPI": "y",

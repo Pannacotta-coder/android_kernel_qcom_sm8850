@@ -26,6 +26,7 @@ _cliffs_dtbos = [
     "cliffs-kiwi-bt-ctwo-evb3.dtbo",
     "cliffs-kiwi-cnss-ctwo-dvt1b.dtbo",
     "cliffs-kiwi-cnss-ctwo-evb3.dtbo",
+    "cliffs-vidc.dtbo",
 ]
 
 def is_cliffs_target(target):

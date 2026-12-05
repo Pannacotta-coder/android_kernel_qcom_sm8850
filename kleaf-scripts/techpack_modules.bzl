@@ -109,6 +109,7 @@ def define_techpack_modules(target, msm_target, variant):
             "//{}/qcom/opensource/datarmnet-ext/sch:{}_sch".format(SOC_MODULES_REPO_PATH, target),
             "//{}/qcom/opensource/datarmnet-ext/shs:{}_shs".format(SOC_MODULES_REPO_PATH, target),
             "//{}/qcom/opensource/datarmnet-ext/wlan:{}_wlan".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/video-driver:{}_video_modules".format(SOC_MODULES_REPO_PATH, target),
         ]
 
     # 1. Define how files are packaged (permissions + flattening)

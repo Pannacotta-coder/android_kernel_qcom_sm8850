@@ -68,4 +68,6 @@ cliffs_consolidate_config = {
     "CONFIG_SX937X_MULTI": "m",
     "CONFIG_SDHCI_MSM_DBG": "y",
     "CONFIG_UFS_DBG": "y",
+    "CONFIG_SCHED_MOTO_UNFAIR": "y",
+    "CONFIG_MOTO_SCHED": "m",
 }

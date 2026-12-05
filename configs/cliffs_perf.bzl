@@ -431,4 +431,6 @@ cliffs_perf_config = {
     "CONFIG_ZRAM_MULTI_COMP": "n",
     "CONFIG_ZRAM_WRITEBACK": "y",
     "CONFIG_ZSMALLOC": "m",
+    "CONFIG_SCHED_MOTO_UNFAIR": "y",
+    "CONFIG_MOTO_SCHED": "m",
 }

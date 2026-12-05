@@ -299,3 +299,12 @@ config QTI_AOP_REG_COOLING_DEVICE
 	  device will be used by QTI chipset to place a floor voltage
 	  restriction at low temperatures. The cooling device will message
 	  the AOP using mail box to establish the floor voltage.
+
+config MAX31760_FAN_CONTROLLER
+	tristate "MAX31760 fan speed controller"
+	depends on I2C
+	help
+	  This enables support for the Maxim MAX31760 precision fan-speed
+	  controller. It registers a thermal cooling device and exposes the
+	  fan speed and PWM duty cycle through sysfs. Used on Motorola ctwo
+	  (SM8635) with the "maxim,max31760" devicetree compatible.

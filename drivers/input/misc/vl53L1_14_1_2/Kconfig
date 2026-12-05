@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config STMVL53L3
+	tristate "STMicroelectronics VL53L1/ToF laser ranging sensor"
+	depends on I2C && INPUT
+	help
+	  STMicroelectronics VL53L1 (14.1.2 API) time-of-flight laser ranging
+	  sensor. Exposes the /dev/stmvl53l1 character device and the laser
+	  class used by the Motorola camera/ToF userspace, and reports the
+	  distance through the input subsystem.

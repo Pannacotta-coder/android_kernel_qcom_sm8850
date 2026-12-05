@@ -361,6 +361,7 @@ cliffs_perf_config = {
     "CONFIG_SPI_MSM_GENI": "m",
     "CONFIG_ST21NFC": "m",
     "CONFIG_ST54SPI_GPIO": "m",
+    "CONFIG_STMVL53L3": "m",
     "CONFIG_SX937X_MULTI": "m",
     "CONFIG_SPMI_MSM_PMIC_ARB": "m",
     "CONFIG_SPMI_MSM_PMIC_ARB_DEBUG": "m",

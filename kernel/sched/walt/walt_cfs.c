@@ -1198,6 +1198,36 @@ walt_select_task_rq_fair(void *unused, struct task_struct *p, int prev_cpu,
 	update_instruction_data(SELECT_TASK_RQ_FAIR);
 }
 
+#if IS_ENABLED(CONFIG_SCHED_MOTO_UNFAIR)
+/*
+ * Bridge WALT's binder priority hooks into the Moto scheduler ops. Runs
+ * under the rq lock in atomic context.
+ */
+static void walt_moto_binder(struct binder_transaction *t,
+			    struct task_struct *task, bool restore)
+{
+	const struct msched_ops *ops;
+
+	rcu_read_lock_sched();
+	ops = rcu_dereference_sched(walt_moto_ops);
+	if (ops) {
+		if (restore && ops->binder_clear_inherited_ux_type)
+			ops->binder_clear_inherited_ux_type(t, task);
+		else if (walt_moto_active() && !restore) {
+			if (t && ops->binder_inherit_ux_type)
+				ops->binder_inherit_ux_type(t, task);
+			else if (!t && ops->binder_ux_type_set)
+				ops->binder_ux_type_set(task);
+		}
+	}
+	rcu_read_unlock_sched();
+}
+
+#define MOTO_BINDER_MVP		101
+#define MOTO_TASK_BOOST_MVP	70
+#define MOTO_LL_PIPE_MVP		103
+#endif
+
 static void binder_set_priority_hook(void *data,
 				struct binder_transaction *bndrtrans, struct task_struct *task)
 {
@@ -1238,6 +1268,10 @@ static void binder_set_priority_hook(void *data,
 		 */
 		wts->low_latency &= ~WALT_LOW_LATENCY_BINDER_BIT;
 out:
+#if IS_ENABLED(CONFIG_SCHED_MOTO_UNFAIR)
+	if (bndrtrans && bndrtrans->need_reply && task != current)
+		walt_moto_binder(bndrtrans, task, false);
+#endif
 	update_instruction_data(BINDER_RESTORE_PRIORITY_HOOK);
 }
 
@@ -1255,6 +1289,9 @@ static void binder_restore_priority_hook(void *data,
 	get_entry_instr(BINDER_RESTORE_PRIORITY_HOOK);
 	if (bndrtrans && wts->boost == TASK_BOOST_STRICT_MAX)
 		wts->boost = bndrtrans->android_vendor_data1;
+#if IS_ENABLED(CONFIG_SCHED_MOTO_UNFAIR)
+	walt_moto_binder(bndrtrans, task, true);
+#endif
 	update_instruction_data(BINDER_RESTORE_PRIORITY_HOOK);
 }
 
@@ -1268,6 +1305,43 @@ static void binder_restore_priority_hook(void *data,
  */
 int walt_get_mvp_task_prio(struct task_struct *p)
 {
+#if IS_ENABLED(CONFIG_SCHED_MOTO_UNFAIR)
+	if (walt_moto_active()) {
+		const struct msched_ops *ops;
+		int prio;
+
+		/*
+		 * Moto keeps its kernel-visible priorities above the small
+		 * WALT_MVP_* ordinals so that UX tasks (11..100) interleave
+		 * correctly with binder/boost/pipeline MVPs.
+		 */
+		if (walt_pipeline_low_latency_task(p) ||
+				walt_procfs_low_latency_task(p))
+			return MOTO_LL_PIPE_MVP;
+
+		if (per_task_boost(p) == TASK_BOOST_STRICT_MAX)
+			return MOTO_TASK_BOOST_MVP;
+
+		if (walt_binder_low_latency_task(p))
+			return MOTO_BINDER_MVP;
+
+		rcu_read_lock_sched();
+		ops = rcu_dereference_sched(walt_moto_ops);
+		if (ops && ops->task_get_mvp_prio) {
+			prio = ops->task_get_mvp_prio(p, true);
+			if (prio > WALT_NOT_MVP) {
+				rcu_read_unlock_sched();
+				return prio;
+			}
+		}
+		rcu_read_unlock_sched();
+
+		if (task_rtg_high_prio(p))
+			return WALT_RTG_MVP;
+
+		return WALT_NOT_MVP;
+	}
+#endif
 	if (walt_pipeline_low_latency_task(p))
 		return WALT_PIPELINE_MVP;
 
@@ -1286,19 +1360,51 @@ int walt_get_mvp_task_prio(struct task_struct *p)
 	return WALT_NOT_MVP;
 }
 
-static inline unsigned int walt_cfs_mvp_task_limit(struct task_struct *p)
+static inline unsigned int walt_cfs_mvp_task_limit(struct task_struct *p,
+						   int mvp_prio)
 {
-	struct walt_task_struct *wts = (struct walt_task_struct *)android_task_vendor_data(p);
+#if IS_ENABLED(CONFIG_SCHED_MOTO_UNFAIR)
+	if (walt_moto_active()) {
+		const struct msched_ops *ops;
+		unsigned int limit = 0;
 
+		if (mvp_prio == MOTO_BINDER_MVP)
+			return WALT_MVP_SLICE;
+		rcu_read_lock();
+		ops = rcu_dereference(walt_moto_ops);
+		if (ops && ops->task_get_mvp_limit)
+			limit = ops->task_get_mvp_limit(p, mvp_prio);
+		rcu_read_unlock();
+		return limit ?: WALT_MVP_LIMIT;
+	}
+#endif
 	/* Binder MVP tasks are high prio but have only single slice */
-	if (wts->mvp_prio == WALT_BINDER_MVP)
+	if (mvp_prio == WALT_BINDER_MVP)
 		return WALT_MVP_SLICE;
 
-	if (wts->mvp_prio == WALT_PIPELINE_MVP)
+	if (mvp_prio == WALT_PIPELINE_MVP)
 		return 2 * WALT_MVP_LIMIT;
 
 	return WALT_MVP_LIMIT;
 }
+
+#if IS_ENABLED(CONFIG_SCHED_MOTO_UNFAIR)
+static void walt_moto_queue_task(struct rq *rq, struct task_struct *p, int enqueue)
+{
+	const struct msched_ops *ops;
+
+	if (!walt_moto_active())
+		return;
+	rcu_read_lock();
+	ops = rcu_dereference(walt_moto_ops);
+	if (ops && ops->queue_ux_task)
+		ops->queue_ux_task(rq, p, enqueue);
+	rcu_read_unlock();
+}
+#else
+static inline void walt_moto_queue_task(struct rq *rq, struct task_struct *p,
+					int enqueue) { }
+#endif
 
 static void walt_cfs_insert_mvp_task(struct walt_rq *wrq, struct walt_task_struct *wts,
 				     bool at_front)
@@ -1398,7 +1504,7 @@ static void walt_cfs_account_mvp_runtime(struct rq *rq, struct task_struct *curr
 	 * that other MVP tasks gets a chance.
 	 */
 
-	limit = walt_cfs_mvp_task_limit(curr);
+	limit = walt_cfs_mvp_task_limit(curr, wts->mvp_prio);
 	if (wts->total_exec > limit) {
 		walt_cfs_deactivate_mvp_task(rq, curr);
 		trace_walt_cfs_deactivate_mvp_task(curr, wts, limit);
@@ -1428,7 +1534,7 @@ void walt_cfs_enqueue_task(struct rq *rq, struct task_struct *p)
 	 * it was once MVP but got demoted, it will not be MVP until
 	 * it goes to sleep again.
 	 */
-	if (wts->total_exec > walt_cfs_mvp_task_limit(p))
+	if (wts->total_exec > walt_cfs_mvp_task_limit(p, mvp_prio))
 		return;
 
 	wts->mvp_prio = mvp_prio;
@@ -1443,6 +1549,7 @@ void walt_cfs_enqueue_task(struct rq *rq, struct task_struct *p)
 		wts->sum_exec_snapshot_for_total = p->se.sum_exec_runtime;
 		wts->sum_exec_snapshot_for_slice = p->se.sum_exec_runtime;
 	}
+	walt_moto_queue_task(rq, p, 1);
 }
 
 void walt_cfs_dequeue_task(struct rq *rq, struct task_struct *p)
@@ -1460,6 +1567,7 @@ void walt_cfs_dequeue_task(struct rq *rq, struct task_struct *p)
 	 */
 	if (READ_ONCE(p->__state) != TASK_RUNNING)
 		wts->total_exec = 0;
+	walt_moto_queue_task(rq, p, 0);
 }
 
 void walt_cfs_tick(struct rq *rq)
@@ -1542,12 +1650,12 @@ static void walt_cfs_check_preempt_wakeup_fair(void *unused, struct rq *rq, stru
 
 	/* current is the first in the queue, so no preemption */
 	*nopreempt = true;
-	trace_walt_cfs_mvp_wakeup_nopreempt(c, wts_c, walt_cfs_mvp_task_limit(c));
+	trace_walt_cfs_mvp_wakeup_nopreempt(c, wts_c, walt_cfs_mvp_task_limit(c, wts_c->mvp_prio));
 	update_instruction_data(CHECK_PREEMPT_WAKEUP_FAIR);
 	return;
 preempt:
 	*preempt = true;
-	trace_walt_cfs_mvp_wakeup_preempt(p, wts_p, walt_cfs_mvp_task_limit(p));
+	trace_walt_cfs_mvp_wakeup_preempt(p, wts_p, walt_cfs_mvp_task_limit(p, wts_p->mvp_prio));
 	update_instruction_data(CHECK_PREEMPT_WAKEUP_FAIR);
 }
 
@@ -1614,7 +1722,7 @@ static void walt_cfs_replace_next_task_fair(void *unused, struct rq *rq, struct 
 			 (*p)->on_rq, task_thread_info(*p)->cpu,
 			 cpu_of(rq), ((*p)->flags & PF_KTHREAD));
 
-	trace_walt_cfs_mvp_pick_next(mvp, wts, walt_cfs_mvp_task_limit(mvp));
+	trace_walt_cfs_mvp_pick_next(mvp, wts, walt_cfs_mvp_task_limit(mvp, wts->mvp_prio));
 out:
 	update_instruction_data(REPLACE_NEXT_TASK_FAIR);
 }

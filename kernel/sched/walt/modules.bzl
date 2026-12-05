@@ -56,6 +56,11 @@ def register_modules(registry):
                     "kernel/sched/walt/sysctl_walt_stats.c",
                 ],
             },
+            "CONFIG_SCHED_MOTO_UNFAIR": {
+                True: [
+                    "kernel/sched/walt/moto_uclamp.c",
+                ],
+            },
         },
         deps = [
             # do not sort

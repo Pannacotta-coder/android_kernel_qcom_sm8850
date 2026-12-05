@@ -48,6 +48,16 @@ config SCHED_CONSERVATIVE_BOOST_LPM_BIAS
 	  will not enter low power mode for a hysteresis time period,
 	  which can be configured from userspace.
 
+config SCHED_MOTO_UNFAIR
+	bool "Motorola scheduler extensions (moto_sched)"
+	depends on SCHED_WALT
+	default n
+	help
+	  Export the Moto scheduler ops (MVP priority and slice limits,
+	  uclamp inheritance and binder UX hints) from the WALT module so
+	  that moto_sched.ko can drive them. This changes scheduler hot
+	  paths and must only be enabled together with moto_sched.
+
 config SCHED_WALT_NR_CPUS
 	int "Maximum number of CPUs managed by WALT"
 	range 2 32

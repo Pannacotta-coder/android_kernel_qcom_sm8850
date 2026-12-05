@@ -4387,7 +4387,7 @@ static int gcc_pineapple_probe(struct platform_device *pdev)
 	/* Clear GDSC_SLEEP_ENA_VOTE to stop votes being auto-removed in sleep. */
 	regmap_write(regmap, 0x52150, 0x0);
 
-	ret = qcom_cc_really_probe(pdev, &gcc_pineapple_desc, regmap);
+	ret = qcom_cc_really_probe(&pdev->dev, &gcc_pineapple_desc, regmap);
 	if (ret) {
 		dev_err(&pdev->dev, "Failed to register GCC clocks\n");
 		return ret;

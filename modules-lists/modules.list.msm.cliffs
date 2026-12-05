@@ -86,3 +86,16 @@ qcom_tsens.ko
 qcom_va_minidump.ko
 rtc-pm8xxx.ko
 thermal_pause.ko
+
+# Stock A17 first-stage modules we already build; needed for FBE/UFS crypto, PMIC i2c,
+# boot log buffer, gunyah qrtr and SD/eMMC (the volcano/pineapple variants are not used
+# by ctwo: 0 references in the final DTB).
+ufshcd-crypto-qti.ko
+qcom-i2c-pmic.ko
+qcom_logbuf_boot_log.ko
+qrtr-gunyah.ko
+gh_mem_notifier.ko
+stub-regulator.ko
+qti-regmap-debugfs.ko
+cqhci.ko
+sdhci-msm.ko

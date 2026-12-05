@@ -62,6 +62,7 @@ obj-y += remoteproc/
 obj-y += rpmsg/
 obj-y += rtc/
 obj-y += scsi/
+obj-y += sensors/
 obj-y += slimbus/
 obj-y += soc/
 obj-y += spi/

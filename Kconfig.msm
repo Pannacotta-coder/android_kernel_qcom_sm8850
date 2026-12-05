@@ -71,6 +71,7 @@ source "$(KCONFIG_EXT_PREFIX)drivers/eom/pcie/Kconfig"
 source "$(KCONFIG_EXT_PREFIX)drivers/ese/Kconfig"
 
 source "$(KCONFIG_EXT_PREFIX)drivers/misc/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/misc/sx937x_multi/Kconfig"
 
 source "$(KCONFIG_EXT_PREFIX)drivers/mmc/host/Kconfig"
 
@@ -115,6 +116,8 @@ source "$(KCONFIG_EXT_PREFIX)drivers/remoteproc/Kconfig"
 
 source "$(KCONFIG_EXT_PREFIX)drivers/rpmsg/Kconfig"
 
+source "$(KCONFIG_EXT_PREFIX)drivers/sensors/Kconfig"
+
 source "$(KCONFIG_EXT_PREFIX)drivers/soc/qcom/dcvs/Kconfig"
 
 source "$(KCONFIG_EXT_PREFIX)drivers/soc/qcom/Kconfig"
@@ -150,6 +153,7 @@ source "$(KCONFIG_EXT_PREFIX)drivers/video/Kconfig"
 source "$(KCONFIG_EXT_PREFIX)drivers/virt/Kconfig"
 
 source "$(KCONFIG_EXT_PREFIX)drivers/virtio/Kconfig"
+
 source "$(KCONFIG_EXT_PREFIX)drivers/watchdogtest/Kconfig"
 
 source "$(KCONFIG_EXT_PREFIX)init/Kconfig"

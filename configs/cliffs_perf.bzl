@@ -340,6 +340,8 @@ cliffs_perf_config = {
     "CONFIG_RTL8723BS": "n",
     "CONFIG_SCHED_WALT": "m",
     "CONFIG_SCHED_WALT_DEBUG": "n",
+    "CONFIG_SENSORS_CLASS": "m",
+    "CONFIG_SX937X_MULTI": "m",
     "CONFIG_SCSI_UFS_CRYPTO_QTI": "m",
     "CONFIG_SCSI_UFS_QCOM": "m",
     "CONFIG_SENSORS_QTI_AMOLED_ECM": "m",

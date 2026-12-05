@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config SENSORS_CLASS
+	tristate "Qualcomm sensors class"
+	depends on SYSFS
+	help
+	  Creates the /sys/class/sensors class device and the
+	  sensors_classdev_register()/unregister() API used by the Qualcomm
+	  and Motorola sensor drivers (accelerometer, SAR, proximity...).

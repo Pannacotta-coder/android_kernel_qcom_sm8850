@@ -80,6 +80,20 @@ def register_modules(registry):
     )
 
     registry.register(
+        name = "drivers/misc/sx937x_multi/sx937x_multi",
+        out = "sx937x_multi.ko",
+        config = "CONFIG_SX937X_MULTI",
+        srcs = [
+            # do not sort
+            "drivers/misc/sx937x_multi/sx937x_multi.c",
+        ],
+        deps = [
+            # do not sort
+            "drivers/sensors/sensors_class",
+        ],
+    )
+
+    registry.register(
         name = "drivers/misc/mmi_sys_temp/mmi_sys_temp",
         out = "mmi_sys_temp.ko",
         config = "CONFIG_MMI_SYS_TEMP",

@@ -6,6 +6,7 @@ ccflags-y += -I$(src)
 obj-y += isl97900_led/
 obj-y += lkdtm/
 obj-y += mmi_sys_temp/
+obj-y += sx937x_multi/
 obj-y += utag/
 
 obj-$(CONFIG_QSEECOM_PROXY) += qseecom_proxy.o

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config SX937X_MULTI
+	tristate "Semtech SX937x multi-channel SAR sensor"
+	depends on I2C && INPUT && SENSORS_CLASS
+	help
+	  Semtech SX937x capacitive SAR/proximity sensor. Supports multiple
+	  channels, per-channel buttons, USB and power-supply notifiers, and
+	  reports proximity events through the input and sensors class
+	  frameworks. Used on Motorola CTWO.

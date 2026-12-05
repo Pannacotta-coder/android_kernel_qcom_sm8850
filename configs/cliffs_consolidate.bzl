@@ -39,6 +39,8 @@ cliffs_consolidate_config = {
     # kernel built with the WALT Kconfig can provide; the consolidated GKI
     # base is built from common/ alone, so keep the module off here.
     "CONFIG_SCHED_WALT_DEBUG": "n",
+    "CONFIG_SENSORS_CLASS": "m",
+    "CONFIG_SX937X_MULTI": "m",
     "CONFIG_SDHCI_MSM_DBG": "y",
     "CONFIG_UFS_DBG": "y",
 }

@@ -2,6 +2,6 @@
 
 ccflags-y += -I$(src)
 
+obj-$(CONFIG_QCOM_NET_PHYLIB) += qcom-phy-lib.o
+obj-$(CONFIG_AT803X_PHY) += at803x.o
 obj-$(CONFIG_QCA808X_PHY) += qca808x.o
-qca808x-objs += qca808x.o qcom-phy-lib.o
-

@@ -1503,6 +1503,20 @@ static inline bool walt_flag_test(struct task_struct *p, unsigned int feature)
 #define WALT_NOT_MVP		-1
 
 #define is_mvp(wts) (wts->mvp_prio != WALT_NOT_MVP)
+
+#if IS_ENABLED(CONFIG_SCHED_MOTO_UNFAIR)
+extern const struct msched_ops __rcu *walt_moto_ops;
+
+static inline bool walt_moto_active(void)
+{
+	return get_moto_sched_enabled() != 0;
+}
+#else
+static inline bool walt_moto_active(void)
+{
+	return false;
+}
+#endif
 void walt_cfs_enqueue_task(struct rq *rq, struct task_struct *p);
 void walt_cfs_dequeue_task(struct rq *rq, struct task_struct *p);
 void walt_cfs_tick(struct rq *rq);

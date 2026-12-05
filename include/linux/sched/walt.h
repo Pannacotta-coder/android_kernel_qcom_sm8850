@@ -234,6 +234,45 @@ extern int walt_partial_resume_cpus(struct cpumask *cpus, enum pause_client clie
 extern int sched_set_boost(int type);
 extern bool should_boost_bus_dcvs(void);
 extern cpumask_t walt_get_halted_cpus(void);
+
+#if IS_ENABLED(CONFIG_SCHED_MOTO_UNFAIR)
+struct rq;
+struct task_struct;
+struct binder_transaction;
+struct uclamp_se;
+enum uclamp_id;
+
+/*
+ * Motorola scheduling callbacks. The scheduler runs the first group in
+ * atomic context; the last two may sleep. The provider keeps the ops
+ * alive until it disables and unregisters them.
+ */
+struct msched_ops {
+	int (*task_get_mvp_prio)(struct task_struct *p, bool with_inherit);
+	unsigned int (*task_get_mvp_limit)(struct task_struct *p, int mvp_prio);
+	void (*binder_inherit_ux_type)(struct binder_transaction *t,
+				      struct task_struct *task);
+	void (*binder_clear_inherited_ux_type)(struct binder_transaction *t,
+					      struct task_struct *task);
+	void (*binder_ux_type_set)(struct task_struct *task);
+	void (*queue_ux_task)(struct rq *rq, struct task_struct *task, int enqueue);
+	void (*rtmutex_prepare_setprio)(struct task_struct *p, struct task_struct *donor);
+	void (*uclamp_eff_get)(struct task_struct *p, enum uclamp_id id,
+			       struct uclamp_se *limit, struct uclamp_se *effective, int *ret);
+	void (*sched_fork_init)(struct task_struct *p);
+	int (*validate_mask)(int mask);
+	void (*mask_changed)(int old_mask, int new_mask);
+};
+
+void sched_moto_reinc_uclamp(struct rq *rq, struct task_struct *p);
+
+int set_moto_sched_ops(const struct msched_ops *ops);
+int set_moto_sched_enabled(int mask);
+int get_moto_sched_enabled(void);
+bool walt_moto_uclamp_ready(void);
+#else
+static inline int get_moto_sched_enabled(void) { return 0; }
+#endif
 #else
 static inline void sched_walt_oscillate(unsigned int busy_cpu) { }
 static inline int sched_lpm_disallowed_time(int cpu, u64 *timeout)

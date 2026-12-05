@@ -26,6 +26,149 @@
 #include "trace.h"
 #include "sysctl_walt_stats.h"
 
+#include <linux/stop_machine.h>
+#include <linux/mutex.h>
+
+#if IS_ENABLED(CONFIG_SCHED_MOTO_UNFAIR)
+const struct msched_ops __rcu *walt_moto_ops;
+static DEFINE_MUTEX(walt_moto_lock);
+static int walt_moto_mask;
+static bool walt_moto_uclamp_hooks_ready;
+
+bool walt_moto_uclamp_ready(void)
+{
+	return READ_ONCE(walt_moto_uclamp_hooks_ready);
+}
+EXPORT_SYMBOL_GPL(walt_moto_uclamp_ready);
+
+#if IS_ENABLED(CONFIG_MOTO_ENABLE_MDPF)
+static void walt_moto_rtmutex_hook(void *unused, struct task_struct *p,
+				  struct task_struct *donor)
+{
+	const struct msched_ops *ops;
+
+	rcu_read_lock();
+	ops = rcu_dereference(walt_moto_ops);
+	if (ops && ops->rtmutex_prepare_setprio)
+		ops->rtmutex_prepare_setprio(p, donor);
+	rcu_read_unlock();
+}
+
+static void walt_moto_uclamp_hook(void *unused, struct task_struct *p,
+		enum uclamp_id id, struct uclamp_se *limit,
+		struct uclamp_se *effective, int *ret)
+{
+	const struct msched_ops *ops;
+
+	rcu_read_lock();
+	ops = rcu_dereference(walt_moto_ops);
+	if (ops && ops->uclamp_eff_get)
+		ops->uclamp_eff_get(p, id, limit, effective, ret);
+	rcu_read_unlock();
+}
+
+static void walt_moto_fork_hook(void *unused, struct task_struct *p)
+{
+	const struct msched_ops *ops;
+
+	rcu_read_lock();
+	ops = rcu_dereference(walt_moto_ops);
+	if (ops && ops->sched_fork_init)
+		ops->sched_fork_init(p);
+	rcu_read_unlock();
+}
+
+static void walt_moto_register_uclamp_hooks(void)
+{
+	int ret;
+
+	ret = register_trace_android_rvh_rtmutex_prepare_setprio(walt_moto_rtmutex_hook, NULL);
+	if (!ret)
+		ret = register_trace_android_rvh_uclamp_eff_get(walt_moto_uclamp_hook, NULL);
+	if (!ret)
+		ret = register_trace_android_rvh_sched_fork_init(walt_moto_fork_hook, NULL);
+	if (ret)
+		pr_err("walt: failed to register moto uclamp hooks: %d\n", ret);
+	else
+		WRITE_ONCE(walt_moto_uclamp_hooks_ready, true);
+}
+#endif
+
+int get_moto_sched_enabled(void)
+{
+	return READ_ONCE(walt_moto_mask);
+}
+EXPORT_SYMBOL_GPL(get_moto_sched_enabled);
+
+int set_moto_sched_ops(const struct msched_ops *ops)
+{
+	int ret = 0;
+
+	mutex_lock(&walt_moto_lock);
+	if (ops && ops == rcu_access_pointer(walt_moto_ops))
+		goto out;
+	if (get_moto_sched_enabled() ||
+	    (ops && rcu_access_pointer(walt_moto_ops))) {
+		ret = -EBUSY;
+	} else {
+		rcu_assign_pointer(walt_moto_ops, ops);
+		if (!ops)
+			synchronize_rcu();
+	}
+out:
+	mutex_unlock(&walt_moto_lock);
+	return ret;
+}
+EXPORT_SYMBOL_GPL(set_moto_sched_ops);
+
+static int walt_moto_switch(void *data)
+{
+	int cpu;
+
+	/* Cached priorities belong to the policy that inserted them. */
+	for_each_possible_cpu(cpu) {
+		if (per_cpu(walt_rq, cpu).num_mvp_tasks)
+			return -EBUSY;
+	}
+	WRITE_ONCE(walt_moto_mask, *(int *)data);
+	return 0;
+}
+
+int set_moto_sched_enabled(int mask)
+{
+	const struct msched_ops *ops;
+	int old_mask;
+	int ret = 0;
+
+	if (mask < 0)
+		return -EINVAL;
+
+	mutex_lock(&walt_moto_lock);
+	old_mask = get_moto_sched_enabled();
+	ops = rcu_dereference_protected(walt_moto_ops,
+					lockdep_is_held(&walt_moto_lock));
+	if (mask && (READ_ONCE(walt_disabled) || !ops))
+		ret = -ENODEV;
+	else if (mask != old_mask) {
+		if (ops && ops->validate_mask) {
+			ret = ops->validate_mask(mask);
+			if (ret)
+				goto out;
+		}
+		ret = stop_machine(walt_moto_switch, &mask, NULL);
+		if (!ret && ops && ops->mask_changed) {
+			/* Drain callbacks that observed the previous mask. */
+			synchronize_rcu();
+			ops->mask_changed(old_mask, mask);
+		}
+	}
+out:
+	mutex_unlock(&walt_moto_lock);
+	return ret;
+}
+EXPORT_SYMBOL_GPL(set_moto_sched_enabled);
+#endif
+
 const char *task_event_names[] = {
 	"PUT_PREV_TASK",
 	"PICK_NEXT_TASK",
@@ -6174,6 +6317,9 @@ static void walt_init(struct work_struct *work)
 	walt_init_tg_pointers();
 
 	register_walt_hooks();
+#if IS_ENABLED(CONFIG_SCHED_MOTO_UNFAIR) && IS_ENABLED(CONFIG_MOTO_ENABLE_MDPF)
+	walt_moto_register_uclamp_hooks();
+#endif
 	walt_fixup_init();
 	walt_lb_init();
 	walt_rt_init();

@@ -46,6 +46,7 @@ obj-y += mmi_relay/
 obj-y += moto_f_usbnet/
 obj-y += moto_mmap_fault/
 obj-y += moto_reboot_reason/
+obj-y += moto_sched/
 obj-y += net/
 obj-y += nfc/st21nfc/
 obj-y += nvmem/

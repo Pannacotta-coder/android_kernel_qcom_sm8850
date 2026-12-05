@@ -26,6 +26,7 @@ cliffs_consolidate_config = {
     "CONFIG_RUNTIME_TESTING_MENU": "y",
     "CONFIG_SCHED_WALT": "m",
     "CONFIG_ST54SPI_GPIO": "m",
+    "CONFIG_USB_REDRIVER_NB7VPQ904M": "n",
     "CONFIG_USB_REDRIVER_PS5169": "m",
     # WALT debug needs TRACE_PREEMPT_TOGGLE/TRACE_IRQFLAGS, which only a
     # kernel built with the WALT Kconfig can provide; the consolidated GKI

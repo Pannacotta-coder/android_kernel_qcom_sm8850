@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Motorola MMI charger stack (grupo B): common charger core, the QTI PMIC
+# glink OEM charger and the ADSP battery-manager ulog helper it depends on.
+
+config BM_ADSP_ULOG
+	tristate "QTI glink battery manager ADSP ulog"
+	depends on QTI_PMIC_GLINK
+	help
+	  Motorola helper that drains the battery-manager ulog buffer from the
+	  ADSP over the PMIC glink channel. Used by qti_glink_charger for
+	  factory/debug logging.
+
+	  To compile this driver as a module, choose M here: the module will be
+	  called bm_adsp_ulog.
+
+config MMI_CHARGER
+	tristate "Motorola MMI common charger driver"
+	depends on POWER_SUPPLY
+	help
+	  Motorola common charger core. Provides the mmi_charger device
+	  (sysfs/power supply) implementing the IEEE/JEITA charging state
+	  machine, demo/factory charging and the interfaces that the
+	  platform chargers (qti_glink_charger, ...) register against.
+
+	  To compile this driver as a module, choose M here: the module will be
+	  called mmi_charger.
+
+config QTI_GLINK_CHARGER
+	tristate "Motorola QTI glink charger driver"
+	depends on POWER_SUPPLY && QTI_PMIC_GLINK && MMI_CHARGER
+	help
+	  Motorola platform charger for the ctwo/cliffs PMIC. Talks to the
+	  charger firmware over PMIC glink and exposes the OEM charger
+	  properties (qti_charger_get_property/set_property) used by the MMI
+	  userspace and by mmi_lpd_mitigate.
+
+	  To compile this driver as a module, choose M here: the module will be
+	  called qti_glink_charger.

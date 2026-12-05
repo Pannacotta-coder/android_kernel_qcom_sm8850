@@ -3,6 +3,7 @@
 ccflags-y += -I$(src)
 
 # Subdirectories
+obj-y += mmi/
 obj-y += qcom/
 
 obj-$(CONFIG_QTI_BATTERY_CHARGER) += qti-battery-charger.o

@@ -1,6 +1,7 @@
 cliffs_consolidate_config = {
     # keep sorted
     "CONFIG_ATOMIC64_SELFTEST": "m",
+    "CONFIG_BM_ADSP_ULOG": "m",
     "CONFIG_CMA_DEBUGFS": "y",
     "CONFIG_CORESIGHT_SOURCE_ETM4X": "m",
     "CONFIG_DEBUG_PAGEALLOC": "y",
@@ -12,6 +13,7 @@ cliffs_consolidate_config = {
     "CONFIG_LOCK_TORTURE_TEST": "n",
     "CONFIG_MHI_BUS_DEBUG": "y",
     "CONFIG_MMI_ANNOTATE": "m",
+    "CONFIG_MMI_CHARGER": "m",
     "CONFIG_MMI_LPD_MITIGATE": "m",
     "CONFIG_MMI_RELAY": "m",
     "CONFIG_MMI_SYS_TEMP": "m",
@@ -19,6 +21,7 @@ cliffs_consolidate_config = {
     "CONFIG_MOTO_REBOOT_REASON": "m",
     "CONFIG_MSM_GPI_DMA_DEBUG": "y",
     "CONFIG_PAGE_OWNER": "y",
+    "CONFIG_QTI_GLINK_CHARGER": "m",
     "CONFIG_QTI_PMIC_GLINK_CLIENT_DEBUG": "y",
     "CONFIG_RCU_TORTURE_TEST": "n",
     "CONFIG_REGMAP_QTI_DEBUGFS_ALLOW_WRITE": "y",

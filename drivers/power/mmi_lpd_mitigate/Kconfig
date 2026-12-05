@@ -2,7 +2,7 @@
 
 config MMI_LPD_MITIGATE
 	tristate "Motorola LPD mitigate driver"
-	depends on POWER_SUPPLY && MMI_RELAY
+	depends on POWER_SUPPLY && MMI_RELAY && QTI_GLINK_CHARGER
 	help
 	  Mitigates the Low Power Display (LPD) link of the CTWO USB-C
 	  connector. Configures the charger mitigation mode depending on the

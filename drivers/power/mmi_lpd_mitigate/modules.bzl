@@ -10,5 +10,6 @@ def register_modules(registry):
         deps = [
             # do not sort
             "drivers/mmi_relay/mmi_relay",
+            "drivers/power/supply/mmi/qti_glink_charger",
         ],
     )

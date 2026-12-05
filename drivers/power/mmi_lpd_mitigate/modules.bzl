@@ -6,6 +6,7 @@ def register_modules(registry):
         srcs = [
             # do not sort
             "drivers/power/mmi_lpd_mitigate/mmi_lpd_mitigate.c",
+            "drivers/power/mmi_lpd_mitigate/qti_glink_charger.h",
         ],
         deps = [
             # do not sort

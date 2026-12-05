@@ -83,6 +83,7 @@ def define_techpack_modules(target, msm_target, variant):
             "//{}/qcom/opensource/securemsm-kernel:{}_qseecom_dlkm".format(SOC_MODULES_REPO_PATH, target),
             "//{}/qcom/opensource/securemsm-kernel:{}_hdcp_qseecom_dlkm".format(SOC_MODULES_REPO_PATH, target),
             "//{}/qcom/opensource/graphics-kernel:{}_msm_kgsl".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/audio-kernel:{}_modules".format(SOC_MODULES_REPO_PATH, target),
         ]
 
     # 1. Define how files are packaged (permissions + flattening)

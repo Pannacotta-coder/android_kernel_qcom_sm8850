@@ -336,9 +336,11 @@ static int wl2868c_i2c_probe(struct i2c_client *client)
 	int error, cs_gpio, ret;
 	chip = devm_kzalloc(dev, sizeof(struct wl2868c), GFP_KERNEL);
 	if (!chip) {
-		dev_err(chip->dev, "wl2868c_i2c_probe Memory error...\n");
+		dev_err(dev, "wl2868c_i2c_probe Memory error...\n");
 		return -ENOMEM;
 	}
+	chip->dev = dev;
+
 	vio_reg = devm_regulator_get(dev, "vio");
 	if (vio_reg != NULL) {
 		dev_info(chip->dev, "wl2868c vio regulator get successed\n");
@@ -454,10 +456,8 @@ static void wl2868c_i2c_remove(struct i2c_client *client)
 		gpiod_direction_output_raw(desc, 0);
 	}
 
-	if (NULL != chip->vio_reg) {
+	if (NULL != chip->vio_reg)
 		regulator_disable(chip->vio_reg);
-		regulator_put(chip->vio_reg);
-	}
 
 }
 #else

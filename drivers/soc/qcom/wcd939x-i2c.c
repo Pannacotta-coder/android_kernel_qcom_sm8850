@@ -1618,8 +1618,11 @@ static int wcd_usbss_sdam_handle_events_locked(int req_state)
 static void wcd_usbss_sdam_handle_events_update(struct wcd_usbss_ctxt *priv)
 {
 	u8 *buf;
+	u8 mode;
 	size_t len = 0;
 	int rc = 0;
+	bool acknowledge = false;
+	bool runtime_acquired = false;
 
 	/* Exit when wcd_usbss_ctxt_ is NULL */
 	if (WARN_ON(wcd_usbss_ctxt_ == NULL))
@@ -1633,12 +1636,19 @@ static void wcd_usbss_sdam_handle_events_update(struct wcd_usbss_ctxt *priv)
 		mutex_unlock(&wcd_usbss_ctxt_->switch_update_lock);
 		goto exit;
 	}
+	if (!len) {
+		dev_err(priv->dev, "nvmem cell is empty\n");
+		goto unlock_mutex;
+	}
+	/* Keep the raw request so it can be acknowledged back to the SDAM */
+	mode = buf[0];
 	buf[0] &= 0x7;
 	dev_dbg(priv->dev, "sdam notifier request:%d\n", buf[0]);
 
 	if (buf[0] == priv->wcd_standby_status) {
 		dev_info(priv->dev, "%s: wcd already in %s mode:\n", __func__,
 				status_to_str(priv->wcd_standby_status));
+		acknowledge = true;
 		goto unlock_mutex;
 	}
 
@@ -1651,6 +1661,8 @@ static void wcd_usbss_sdam_handle_events_update(struct wcd_usbss_ctxt *priv)
 				__func__, rc);
 		goto unlock_mutex;
 	}
+	if (rc >= 0)
+		runtime_acquired = true;
 
 	if (wcd_usbss_ctxt_->suspended) {
 		wcd_usbss_ctxt_->defer_writes = true;
@@ -1666,12 +1678,25 @@ static void wcd_usbss_sdam_handle_events_update(struct wcd_usbss_ctxt *priv)
 	rc = wcd_usbss_sdam_handle_events_locked(buf[0]);
 	if (rc == 0) {
 		priv->wcd_standby_status = buf[0];
+		acknowledge = true;
 		dev_dbg(priv->dev, "wcd state transition to %s complete\n",
 				status_to_str(priv->wcd_standby_status));
 	}
 release_runtime:
-	release_runtime_env(wcd_usbss_ctxt_);
+	/* -EACCES (suspend) path did not take a runtime reference */
+	if (runtime_acquired)
+		release_runtime_env(wcd_usbss_ctxt_);
 unlock_mutex:
+	/*
+	 * Acknowledge the handled request in the SDAM, otherwise the PMIC keeps
+	 * re-raising the interrupt (IRQ storm seen on ctwo).
+	 */
+	if (acknowledge) {
+		mode |= buf[0] | (buf[0] << 4);
+		rc = nvmem_cell_write(priv->nvmem_cell, &mode, 1);
+		if (rc != 1)
+			dev_err(priv->dev, "nvmem cell write failed, rc:%d\n", rc);
+	}
 	mutex_unlock(&wcd_usbss_ctxt_->switch_update_lock);
 	kfree(buf);
 exit:

@@ -119,5 +119,6 @@ def register_modules(registry):
         srcs = [
             # do not sort
             "drivers/misc/mmi_sys_temp/mmi_sys_temp.c",
+            "drivers/misc/lkdtm/lkdtm.h",
         ],
     )

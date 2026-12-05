@@ -15,5 +15,6 @@ def register_modules(registry):
             # do not sort
             "drivers/mmi_annotate/mmi_annotate",
             "drivers/soc/qcom/smem",
+            "drivers/mmi_info/mmi_info.h",
         ],
     )

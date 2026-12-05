@@ -96,6 +96,19 @@ def define_techpack_modules(target, msm_target, variant):
             "//{}/qcom/opensource/bt-kernel:{}_bt_fm_swr".format(SOC_MODULES_REPO_PATH, target),
             "//{}/qcom/opensource/bt-kernel:{}_btfmcodec".format(SOC_MODULES_REPO_PATH, target),
             "//{}/qcom/opensource/bt-kernel:{}_radio-i2c-rtc6226-qca".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/dataipa:{}_gsim".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/dataipa:{}_ipam".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/dataipa:{}_ipanetm".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/datarmnet:{}_rmnet_ctl".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/datarmnet:{}_rmnet_core".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/datarmnet-ext/aps:{}_aps".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/datarmnet-ext/offload:{}_offload".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/datarmnet-ext/perf:{}_perf".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/datarmnet-ext/perf_tether:{}_perf_tether".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/datarmnet-ext/mem:{}_rmnet_mem".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/datarmnet-ext/sch:{}_sch".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/datarmnet-ext/shs:{}_shs".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/datarmnet-ext/wlan:{}_wlan".format(SOC_MODULES_REPO_PATH, target),
         ]
 
     # 1. Define how files are packaged (permissions + flattening)

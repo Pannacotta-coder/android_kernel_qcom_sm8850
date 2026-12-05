@@ -11,3 +11,33 @@ config TOUCHSCREEN_CAP1296
           tive touch sensor inputs with programmable sensitivity
           for use in touch sensor applications.
 
+config INPUT_TOUCHSCREEN_MMI
+	tristate "Motorola touchscreen integration"
+	help
+	  Enable the external Motorola touchscreen interface used by the
+	  Goodix Berlin driver. This module creates the
+	  /sys/class/touchscreen/primary class device that the Motorola
+	  touch HAL opens.
+
+config BOARD_USES_DOUBLE_TAP_CTRL
+	bool "Motorola double-tap gesture control"
+	depends on INPUT_TOUCHSCREEN_MMI != n
+	help
+	  Enable the gesture control interface used by the CTWO touchscreen.
+
+config TOUCHSCREEN_DEVICE_VIRTUAL_PATH
+	bool "Motorola touchscreen virtual device path"
+	depends on INPUT_TOUCHSCREEN_MMI != n
+	help
+	  Use the virtual device path expected by Motorola touchscreen
+	  userspace: the class device is registered as "primary" with no
+	  parent, giving /sys/class/touchscreen/primary.
+
+config DRM_PANEL_EVENT_NOTIFICATIONS
+	tristate "DRM panel event notifications for Motorola touchscreens"
+	depends on QCOM_PANEL_EVENT_NOTIFIER
+	help
+	  Compatibility switch used by the external Motorola touchscreen
+	  modules to consume display panel events through the
+	  panel_event_notifier API. The provider on 6.12 is
+	  CONFIG_QCOM_PANEL_EVENT_NOTIFIER.

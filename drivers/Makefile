@@ -47,6 +47,7 @@ obj-y += moto_f_usbnet/
 obj-y += moto_mmap_fault/
 obj-y += moto_reboot_reason/
 obj-y += net/
+obj-y += nfc/st21nfc/
 obj-y += nvmem/
 obj-y += pci/controller/
 obj-y += perf/

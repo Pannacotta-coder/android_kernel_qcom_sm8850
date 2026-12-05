@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config ST21NFC
+	tristate "STMicroelectronics ST21NFC NFC controller"
+	depends on I2C && MMI_INFO
+	help
+	  STMicroelectronics ST21NFC/ST54J NFC controller driver. Exposes the
+	  /dev/st21nfc character device used by the Android NFC HAL, handles
+	  the reset/wakeup GPIOs and the optional NFC reference clock, and
+	  provides a callback API for the ST54 SPI eSE driver.

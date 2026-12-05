@@ -86,6 +86,8 @@ source "$(KCONFIG_EXT_PREFIX)drivers/moto_reboot_reason/Kconfig"
 
 source "$(KCONFIG_EXT_PREFIX)drivers/net/Kconfig"
 
+source "$(KCONFIG_EXT_PREFIX)drivers/nfc/st21nfc/Kconfig"
+
 source "$(KCONFIG_EXT_PREFIX)drivers/nvmem/layouts/Kconfig"
 
 source "$(KCONFIG_EXT_PREFIX)drivers/pci/controller/Kconfig"

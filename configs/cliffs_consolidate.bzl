@@ -32,6 +32,7 @@ cliffs_consolidate_config = {
     "CONFIG_REGULATOR_WL2868C": "m",
     "CONFIG_RUNTIME_TESTING_MENU": "y",
     "CONFIG_SCHED_WALT": "m",
+    "CONFIG_ST21NFC": "m",
     "CONFIG_ST54SPI_GPIO": "m",
     "CONFIG_USB_REDRIVER_NB7VPQ904M": "n",
     "CONFIG_USB_REDRIVER_PS5169": "m",

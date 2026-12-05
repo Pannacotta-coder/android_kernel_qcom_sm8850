@@ -29,6 +29,8 @@ _cliffs_dtbos = [
     "cliffs-kiwi-bt-ctwo-evb3.dtbo",
     "cliffs-kiwi-cnss-ctwo-dvt1b.dtbo",
     "cliffs-kiwi-cnss-ctwo-evb3.dtbo",
+    "cliffs-sde-display-ctwo-evb3-overlay.dtbo",
+    "cliffs-sde.dtbo",
     "cliffs-vidc.dtbo",
 ]
 

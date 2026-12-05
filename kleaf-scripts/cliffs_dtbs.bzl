@@ -4,7 +4,8 @@
 # //vendor/qcom/sm8850-devicetrees, which has no cliffs support. Cliffs boards
 # are built from their own devicetree package instead; the lists below mirror
 # arch/arm64/boot/dts/vendor/qcom/Makefile from the Motorola msm-6.1 tree
-# (CONFIG_CTWO_DTB block).
+# (CONFIG_CTWO_DTB block). Techpack overlays (display, camera, audio, ...)
+# are added together with their techpacks.
 
 CLIFFS_DTSTREE = "//vendor/qcom/cliffs-devicetrees:msm_dt"
 
@@ -14,10 +15,10 @@ _cliffs_dtbs = [
 ]
 
 _cliffs_dtbos = [
-    "cliffs-ctwo-evb3-overlay.dtbo",
+    # keep in sync with qcom/platform_map.bzl in cliffs-devicetrees
     "cliffs-ctwo-dvt1-overlay.dtbo",
     "cliffs-ctwo-dvt1b-overlay.dtbo",
-    "display/cliffs-sde-display-ctwo-evb3-overlay.dtbo",
+    "cliffs-ctwo-evb3-overlay.dtbo",
 ]
 
 def is_cliffs_target(target):

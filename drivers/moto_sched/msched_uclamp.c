@@ -15,7 +15,17 @@
 #include <trace/hooks/sched.h>
 #include <trace/hooks/binder.h>
 #include <kernel/sched/sched.h>
-#include <kernel/sched/autogroup.h>
+#ifdef CONFIG_SCHED_AUTOGROUP
+static inline bool task_group_is_autogroup(struct task_group *tg)
+{
+	return !!tg->autogroup;
+}
+#else
+static inline bool task_group_is_autogroup(struct task_group *tg)
+{
+	return false;
+}
+#endif
 #include <drivers/android/binder_internal.h>
 
 #include "msched_uclamp.h"

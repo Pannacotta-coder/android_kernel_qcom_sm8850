@@ -21,10 +21,6 @@ def register_modules(registry):
             "drivers/uwb/qm35/debug.c",
             "drivers/uwb/qm35/hsspi_test.c",
             "drivers/uwb/qm35/qm35-trace.c",
-        ],
-        deps = [
-            # do not sort
-            "drivers/mmi_info/mmi_info",
             "drivers/uwb/qm35/debug.h",
             "drivers/uwb/qm35/hsspi.h",
             "drivers/uwb/qm35/hsspi_coredump.h",
@@ -36,5 +32,9 @@ def register_modules(registry):
             "drivers/uwb/qm35/qm35_coredump_ioctls.h",
             "drivers/uwb/qm35/qm35_rb.h",
             "drivers/uwb/qm35/uci_ioctls.h",
+        ],
+        deps = [
+            # do not sort
+            "drivers/mmi_info/mmi_info",
         ],
     )

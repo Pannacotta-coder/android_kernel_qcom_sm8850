@@ -10,11 +10,11 @@ def register_modules(registry):
             "drivers/mmi_info/mmi_ram_info.c",
             "drivers/mmi_info/mmi_storage_info.c",
             "drivers/mmi_info/mmi_unit_info.c",
+            "drivers/mmi_info/mmi_info.h",
         ],
         deps = [
             # do not sort
             "drivers/mmi_annotate/mmi_annotate",
             "drivers/soc/qcom/smem",
-            "drivers/mmi_info/mmi_info.h",
         ],
     )

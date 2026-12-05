@@ -10,7 +10,7 @@ cliffs_perf_config = {
     "CONFIG_ARM_SMMU_QCOM": "m",
     "CONFIG_ARM_SMMU_QCOM_DEBUG": "n",
     "CONFIG_ARM_SMMU_SELFTEST": "n",
-    "CONFIG_AWINIC_SAR": "m",
+    "CONFIG_AWINIC_SAR": "n",
     "CONFIG_BACKLIGHT_QCOM_SPMI_WLED": "m",
     "CONFIG_BM_ADSP_ULOG": "m",
     "CONFIG_BOARD_USES_DOUBLE_TAP_CTRL": "y",

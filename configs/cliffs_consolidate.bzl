@@ -1,7 +1,7 @@
 cliffs_consolidate_config = {
     # keep sorted
     "CONFIG_ATOMIC64_SELFTEST": "m",
-    "CONFIG_AWINIC_SAR": "m",
+    "CONFIG_AWINIC_SAR": "n",
     "CONFIG_BM_ADSP_ULOG": "m",
     "CONFIG_BOARD_USES_DOUBLE_TAP_CTRL": "y",
     "CONFIG_CMA_DEBUGFS": "y",

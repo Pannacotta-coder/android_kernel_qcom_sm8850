@@ -21,6 +21,7 @@ _cliffs_dtbos = [
     "cliffs-ctwo-evb3-overlay.dtbo",
     "cliffs-audio-moto-ctwo-evb3.dtbo",
     "cliffs-audio.dtbo",
+    "cliffs-eva.dtbo",
     "cliffs-gpu.dtbo",
     "cliffs-ipa.dtbo",
     "cliffs-kiwi-bt-ctwo-evb3.dtbo",

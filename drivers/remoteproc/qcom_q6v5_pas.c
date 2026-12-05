@@ -3201,6 +3201,19 @@ static const struct adsp_data alor_wpss_resource = {
 	.ssctl_id = 0x19,
 };
 
+/* Cliffs (SM8635): adsp/cdsp/modem match pineapple; only WPSS is new. */
+static const struct adsp_data cliffs_wpss_resource = {
+	.crash_reason_smem = 626,
+	.firmware_name = "wpss.mdt",
+	.pas_id = 6,
+	.minidump_id = 4,
+	.load_state = "wpss",
+	.uses_elf64 = true,
+	.ssr_name = "wpss",
+	.sysmon_name = "wpss",
+	.ssctl_id = 0x19,
+};
+
 static const struct adsp_data alor_mpss_resource = {
 	.crash_reason_smem = 421,
 	.firmware_name = "modem.mdt",
@@ -3810,6 +3823,10 @@ static const struct of_device_id adsp_of_match[] = {
 	{ .compatible = "qcom,pineapple-adsp-pas", .data = &pineapple_adsp_resource},
 	{ .compatible = "qcom,pineapple-cdsp-pas", .data = &pineapple_cdsp_resource},
 	{ .compatible = "qcom,pineapple-modem-pas", .data = &pineapple_mpss_resource},
+	{ .compatible = "qcom,cliffs-adsp-pas", .data = &pineapple_adsp_resource},
+	{ .compatible = "qcom,cliffs-cdsp-pas", .data = &pineapple_cdsp_resource},
+	{ .compatible = "qcom,cliffs-modem-pas", .data = &pineapple_mpss_resource},
+	{ .compatible = "qcom,cliffs-wpss-pas", .data = &cliffs_wpss_resource},
 	{ .compatible = "qcom,sun-adsp-pas", .data = &sun_adsp_resource},
 	{ .compatible = "qcom,sun-cdsp-pas", .data = &sun_cdsp_resource},
 	{ .compatible = "qcom,sun-modem-pas", .data = &sun_mpss_resource},

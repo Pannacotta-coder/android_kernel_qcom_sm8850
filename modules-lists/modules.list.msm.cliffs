@@ -72,3 +72,17 @@ qrtr.ko
 qcom_aoss.ko
 msm_qmp.ko
 qcom-dload-mode.ko
+bcl_pmic5.ko
+cpu_hotplug.ko
+dcc_v2.ko
+gic_intr_routing.ko
+memory_dump_v2.ko
+nvmem_qfprom.ko
+pmic-pon-log.ko
+qcom-cpufreq-hw.ko
+qcom_cpu_vendor_hooks.ko
+qcom_logbuf_vendor_hooks.ko
+qcom_tsens.ko
+qcom_va_minidump.ko
+rtc-pm8xxx.ko
+thermal_pause.ko

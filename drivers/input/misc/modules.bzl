@@ -1,3 +1,5 @@
+load(":drivers/input/misc/goodix_fod_mmi/modules.bzl", register_goodix_fod_mmi = "register_modules")
+
 def register_modules(registry):
     registry.register(
         name = "drivers/input/misc/pm8941-pwrkey",
@@ -44,3 +46,5 @@ def register_modules(registry):
             "arch/arm64/gunyah/gh_arm_drv",
         ],
     )
+
+    register_goodix_fod_mmi(registry)

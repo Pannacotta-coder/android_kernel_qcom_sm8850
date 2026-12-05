@@ -39,4 +39,13 @@ config INPUT_QCOM_HV_HAPTICS
 	  for playing different vibration effects. To compile this driver as a module,
 	  choose M here: the module will be called qcom-hv-haptics.
 
+
+config GOODIX_FOD_MMI
+	tristate "Motorola Goodix fingerprint-on-display driver"
+	depends on INPUT_MISC
+	help
+	  External Motorola driver for the Goodix fingerprint sensor used as
+	  a fingerprint-on-display sensor. It exposes /dev/goodix_fp, the
+	  GF_IOC_* ioctls and netlink protocol 25 to the fingerprint HAL.
+
 endif

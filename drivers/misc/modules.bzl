@@ -133,3 +133,13 @@ def register_modules(registry):
             "drivers/misc/mmi_sys_temp/mmi_sys_temp.c",
         ],
     )
+
+    registry.register(
+        name = "drivers/misc/bhs-irq-controller",
+        out = "bhs-irq-controller.ko",
+        config = "CONFIG_BHS_IRQ",
+        srcs = [
+            # do not sort
+            "drivers/misc/bhs-irq-controller.c",
+        ],
+    )

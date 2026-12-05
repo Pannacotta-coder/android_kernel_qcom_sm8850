@@ -125,6 +125,22 @@ def register_modules(registry):
     )
 
     registry.register(
+        name = "drivers/hwtracing/coresight/coresight-hwevent",
+        out = "coresight-hwevent.ko",
+        config = "CONFIG_CORESIGHT_HWEVENT",
+        srcs = [
+            # do not sort
+            "drivers/hwtracing/coresight/coresight-hwevent.c",
+            "drivers/hwtracing/coresight/coresight-common.h",
+        ],
+        deps = [
+            # do not sort
+            "drivers/hwtracing/coresight/coresight",
+            "drivers/hwtracing/coresight/coresight-csr",
+        ],
+    )
+
+    registry.register(
         name = "drivers/hwtracing/coresight/coresight-qmi",
         out = "coresight-qmi.ko",
         config = "CONFIG_CORESIGHT_QMI",

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MOTO_CON_DFPAR
+	tristate "Motorola connectivity packet dump (DFPAR)"
+	depends on NETFILTER
+	help
+	  Motorola debug helper that dumps the first IPv4/IPv6 packet received
+	  after resume, together with the owning UID/task, from a netfilter
+	  LOCAL_IN hook. It is controlled through /proc/con_dfpar. This is a
+	  debug driver; the module will be called con_dfpar.

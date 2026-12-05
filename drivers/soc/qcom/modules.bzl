@@ -1277,6 +1277,24 @@ def register_modules(registry):
     )
 
     registry.register(
+        name = "drivers/soc/qcom/health_monitor",
+        out = "health_monitor.ko",
+        config = "CONFIG_MSM_SYSTEM_HEALTH_MONITOR",
+        srcs = [
+            # do not sort
+            "drivers/soc/qcom/system_health_monitor.c",
+            "drivers/soc/qcom/system_health_monitor_v01.c",
+            "drivers/soc/qcom/system_health_monitor_v01.h",
+        ],
+        deps = [
+            # do not sort
+            "drivers/soc/qcom/qmi_helpers",
+            "drivers/remoteproc/rproc_qcom_common",
+            "kernel/trace/qcom_ipc_logging",
+        ],
+    )
+
+    registry.register(
         name = "drivers/soc/qcom/qmi_helpers",
         out = "qmi_helpers.ko",
         config = "CONFIG_QCOM_QMI_HELPERS",

@@ -119,4 +119,14 @@ config MMI_SYS_TEMP
 	  Motorola system temperature aggregator. Provides a thermal zone
 	  per configured sensor and a misc device that userspace uses to
 	  inject temperatures and to trigger uevents.
+
+config BHS_IRQ
+	tristate "BHS IPCC IRQ handler"
+	help
+	  This driver provides support for handling IRQs associated with the
+	  IPCC SMP2P and GLINK interfaces used in the BHS (Battery Hot Swap)
+	  subsystem. It exposes a sysfs knob that disables or re-enables the
+	  modem/ADSP/CDSP/WPSS SMP2P and modem GLINK interrupts around a
+	  battery removal/insertion event.
+
 endmenu

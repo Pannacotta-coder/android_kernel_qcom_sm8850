@@ -20,3 +20,4 @@ qpnp-smblite-main-objs += step-chg-jeita.o battery.o qpnp-smblite.o smblite-lib.
 obj-$(CONFIG_QTI_QBG) += qti-qbg-main.o
 qti-qbg-main-objs += qti-qbg.o qbg-sdam.o qbg-battery-profile.o battery-profile-loader.o
 
+obj-$(CONFIG_QPNP_ADAPTIVE_CHARGE) += qpnp_adaptive_charge.o

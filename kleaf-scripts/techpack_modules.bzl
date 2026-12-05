@@ -84,6 +84,18 @@ def define_techpack_modules(target, msm_target, variant):
             "//{}/qcom/opensource/securemsm-kernel:{}_hdcp_qseecom_dlkm".format(SOC_MODULES_REPO_PATH, target),
             "//{}/qcom/opensource/graphics-kernel:{}_msm_kgsl".format(SOC_MODULES_REPO_PATH, target),
             "//{}/qcom/opensource/audio-kernel:{}_modules".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/wlan/qcacld-3.0:{}_qca_cld_kiwi-v2".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/wlan/platform:{}_cnss2".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/wlan/platform:{}_cnss_plat_ipc_qmi_svc".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/wlan/platform:{}_cnss_nl".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/wlan/platform:{}_cnss_prealloc".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/wlan/platform:{}_cnss_utils".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/wlan/platform:{}_wlan_firmware_service".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/bt-kernel:{}_btpower".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/bt-kernel:{}_bt_fm_slim".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/bt-kernel:{}_bt_fm_swr".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/bt-kernel:{}_btfmcodec".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/bt-kernel:{}_radio-i2c-rtc6226-qca".format(SOC_MODULES_REPO_PATH, target),
         ]
 
     # 1. Define how files are packaged (permissions + flattening)

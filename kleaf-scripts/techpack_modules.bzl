@@ -68,6 +68,22 @@ def define_techpack_modules(target, msm_target, variant):
         "//{}/nxp/opensource/driver:{}_nxp-nci".format(SOC_MODULES_REPO_PATH, target),
     ]
 
+    # cliffs (SM8635) is being brought up techpack by techpack: only build the
+    # ones that already define a cliffs target. Add entries here as they are
+    # ported.
+    if msm_target == "cliffs":
+        techpack_targets = [
+            "//{}/qcom/opensource/display-drivers:{}_msm_drm".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/mm-drivers/sync_fence:{}_sync_fence".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/mm-drivers/hw_fence:{}_msm_hw_fence".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/mm-drivers/msm_ext_display:{}_msm_ext_display".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/mmrm-driver:{}_mmrm_driver".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/synx-kernel:{}_modules".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/securemsm-kernel:{}_smcinvoke_dlkm".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/securemsm-kernel:{}_qseecom_dlkm".format(SOC_MODULES_REPO_PATH, target),
+            "//{}/qcom/opensource/securemsm-kernel:{}_hdcp_qseecom_dlkm".format(SOC_MODULES_REPO_PATH, target),
+        ]
+
     # 1. Define how files are packaged (permissions + flattening)
     pkg_files(
         name = "{}_all_vendor_module_dist_files".format(target),

@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config QM35
+	tristate "Qorvo QM35 UWB radio"
+	depends on SPI && MMI_INFO
+	help
+	  Qorvo QM35 ultra-wideband radio connected over SPI. Loads the
+	  firmware, exposes the UCI character device used by the Android UWB
+	  stack and supports the QM35 ROM/firmware update path. Also provides
+	  the optional debug firmware and coredump paths.
+
+config QM35_SPI_DEBUG_FW
+	bool "QM35 debug firmware support"
+	depends on QM35
+	help
+	  Include the debug firmware update path of the QM35 driver.
+
+config QM35_COREDUMP
+	bool "QM35 coredump support"
+	depends on QM35
+	help
+	  Include the QM35 coredump collection path.

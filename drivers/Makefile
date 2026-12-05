@@ -73,8 +73,9 @@ obj-y += tty/
 obj-y += ufs/host/
 obj-y += uio/msm_sharedmem/
 obj-y += usb/
+obj-y += uwb/qm35/
 obj-y += video/
 obj-y += virt/
-obj-y += watchdogtest/
 obj-y += virtio/
+obj-y += watchdogtest/
 

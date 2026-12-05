@@ -302,6 +302,7 @@ cliffs_perf_config = {
     "CONFIG_QTI_DEVFREQ_CDEV": "m",
     "CONFIG_QTI_DMOF_SCMI": "m",
     "CONFIG_QTI_GLINK_ADC": "m",
+    "CONFIG_QM35": "m",
     "CONFIG_QTI_GLINK_CHARGER": "m",
     "CONFIG_QTI_IOMMU_SUPPORT": "m",
     "CONFIG_QTI_MPAM": "m",

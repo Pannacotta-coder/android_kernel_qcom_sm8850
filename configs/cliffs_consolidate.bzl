@@ -26,6 +26,7 @@ cliffs_consolidate_config = {
     "CONFIG_MOTO_WATCHDOG_TEST": "m",
     "CONFIG_MSM_GPI_DMA_DEBUG": "y",
     "CONFIG_PAGE_OWNER": "y",
+    "CONFIG_QM35": "m",
     "CONFIG_QTI_GLINK_CHARGER": "m",
     "CONFIG_QTI_PMIC_GLINK_CLIENT_DEBUG": "y",
     "CONFIG_RCU_TORTURE_TEST": "n",

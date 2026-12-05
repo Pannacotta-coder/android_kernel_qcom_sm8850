@@ -146,6 +146,8 @@ source "$(KCONFIG_EXT_PREFIX)drivers/ufs/host/Kconfig"
 
 source "$(KCONFIG_EXT_PREFIX)drivers/uio/Kconfig"
 
+source "$(KCONFIG_EXT_PREFIX)drivers/uwb/qm35/Kconfig"
+
 source "$(KCONFIG_EXT_PREFIX)drivers/usb/dwc3/Kconfig"
 
 source "$(KCONFIG_EXT_PREFIX)drivers/usb/gadget/Kconfig"

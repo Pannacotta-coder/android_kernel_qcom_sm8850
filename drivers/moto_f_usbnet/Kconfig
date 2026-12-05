@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MOTO_F_USBNET
+	tristate "Motorola USB LAN gadget function"
+	depends on USB_GADGET && USB_CONFIGFS
+	help
+	  Motorola USB LAN function. Exposes an Ethernet-like net device over
+	  a USB bulk endpoint pair so the host can talk IP to the phone without
+	  RNDIS/ECM. Used by the factory and provisioning tools.

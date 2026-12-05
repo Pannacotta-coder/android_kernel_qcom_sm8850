@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MMI_INFO
+	tristate "Motorola MMI hardware/boot information"
+	depends on PROC_FS && SYSFS && MMI_ANNOTATE
+	help
+	  Motorola hardware information driver. Exposes /proc/bootinfo,
+	  /proc/unitinfo and the /sys/ram and /sys/storage objects, and
+	  exports the bi_*() helpers used by other Motorola drivers to query
+	  the bootloader supplied powerup reason, boot mode and hardware
+	  revision. Also provides mmi_device_is_available(), which implements
+	  the mmi,status device-tree availability check used by the NFC, UWB,
+	  touch and sensor drivers.

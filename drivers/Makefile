@@ -41,7 +41,10 @@ obj-y += mfd/
 obj-y += misc/
 obj-y += mmc/host/
 obj-y += mmi_annotate/
+obj-y += mmi_info/
 obj-y += mmi_relay/
+obj-y += moto_f_usbnet/
+obj-y += moto_mmap_fault/
 obj-y += moto_reboot_reason/
 obj-y += net/
 obj-y += nvmem/
@@ -70,5 +73,6 @@ obj-y += uio/msm_sharedmem/
 obj-y += usb/
 obj-y += video/
 obj-y += virt/
+obj-y += watchdogtest/
 obj-y += virtio/
 

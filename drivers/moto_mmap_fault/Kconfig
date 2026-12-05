@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config MOTO_MMAP_FAULT
+	tristate "Motorola mmap readahead tuning"
+	depends on MMU
+	help
+	  Tunes the filemap readahead window for mmap faults using the
+	  android_vh_tune_mmap_readaround vendor hook. Smaller readahead
+	  windows reduce page-cache thrash on low-memory Motorola devices.

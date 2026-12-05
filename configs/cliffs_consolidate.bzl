@@ -18,7 +18,10 @@ cliffs_consolidate_config = {
     "CONFIG_REGMAP_QTI_DEBUGFS_ALLOW_WRITE": "y",
     "CONFIG_RUNTIME_TESTING_MENU": "y",
     "CONFIG_SCHED_WALT": "m",
-    "CONFIG_SCHED_WALT_DEBUG": "m",
+    # WALT debug needs TRACE_PREEMPT_TOGGLE/TRACE_IRQFLAGS, which only a
+    # kernel built with the WALT Kconfig can provide; the consolidated GKI
+    # base is built from common/ alone, so keep the module off here.
+    "CONFIG_SCHED_WALT_DEBUG": "n",
     "CONFIG_SDHCI_MSM_DBG": "y",
     "CONFIG_UFS_DBG": "y",
 }
